@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Blush Project 💞</title>
+<style>
+html, body {
+  margin: 0; padding: 0; font-family: sans-serif;
+  height: 100vh; width: 100vw; overflow: hidden;
+  background: url('https://wallpaperaccess.com/full/10953049.jpg') no-repeat center center/cover;
+  position: relative;
+}
+#intro, #teaserPage, #messages, #secretPage, #secondPage, #finalPage, #secretKiss {
+  text-align: center; width: 90%; max-width: 440px;
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); z-index: 2;
+  color: #fff; text-shadow: 0 0 15px rgba(0,0,0,0.7); font-weight: bold;
+}
+#startBtn, #secretButton {
+  padding: 18px 30px; font-size: 20px;
+  background: linear-gradient(135deg,#ff69b4,#fff);
+  color: #fff; border: none; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 6px 12px rgba(255,105,180,0.5); margin-top: 20px;
+}
+#startBtn:active, #secretButton:active { transform: scale(0.97); }
+.msg, #teaserPage div { margin: 15px 0; font-weight: bold; font-size: 20px;
+  display: none; opacity: 0; 
+  background: rgba(255, 105, 180, 0.3); padding: 15px; border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(255,105,180,0.5); transition: opacity 1s ease-in;
+}
+#secretPage, #secondPage, #finalPage, #secretKiss { display: none; font-size: 26px; font-weight: bold; color: #fff; text-shadow: 0 0 20px rgba(255,105,180,0.8); }
+.heartbeat { animation: heartbeat 1s infinite; }
+.pulse { animation: pulseAnim 1.2s infinite; }
+@keyframes heartbeat {0%,100%{transform:scale(1);}25%,75%{transform:scale(1.08);}50%{transform:scale(1);}}
+@keyframes pulseAnim {0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.floating-heart, .confetti-heart { position: fixed; font-size: 22px; pointer-events: none; animation: floatUp linear forwards; opacity: 0.95; }
+.confetti-heart { animation: fall linear forwards; }
+@keyframes floatUp {0%{transform:translateY(0) scale(1);opacity:1;}100%{transform:translateY(-120vh) scale(0.5);opacity:0;}}
+@keyframes fall {0%{transform:translateY(-50px) rotate(0deg);opacity:1;}100%{transform:translateY(120vh) rotate(360deg);opacity:0;}}
+.glitter { position: absolute; width:6px; height:6px; background:#fff; border-radius:50%; opacity:0.8; animation: glitterMove 1.5s linear infinite;}
+@keyframes glitterMove {0%{transform:translate(0,0) scale(1); opacity:1;}100%{transform:translate(50px,-50px) scale(0.2); opacity:0;}}
+.popupPhrase { position: absolute; font-size: 18px; color: #ff69b4; text-shadow: 0 0 5px #fff; pointer-events: none; opacity:0; transition: opacity 0.5s; }
+</style>
+</head>
+<body>
+
+<div id="intro">
+<p>baby 😏😳😁..get ready for some flirty lines which drives you crazy on me 😏😉🫣😁</p>
+<button id="startBtn">Click here if you're ready to blush 😳💞</button>
+</div>
+
+<div id="teaserPage">
+<div>“I have a secret about you… and it’s dangerously tempting 😏🔥”</div>
+<div>“Just imagining your smile is making me feel naughty 😉💗”</div>
+<div>“Wait till you see what I have for you next… 😳💖”</div>
+</div>
+
+<div id="messages">
+<div class="msg pulse">I’ve been thinking about you all day… and it’s driving me dangerously crazy 😏💗🔥</div>
+<div class="msg pulse">I can’t wait to feel your lips on me… just imagining it makes me shiver 😳💖😉</div>
+<div class="msg pulse">Every little touch from you sets my heart racing… and my mind wandering 😏💞💫</div>
+<div class="msg pulse">I need you here now, so I can steal all your kisses… and maybe a little more 😳💋❤️</div>
+</div>
+
+<div id="secretPage" class="heartbeat">I can’t stop thinking about your smile… it drives me wild 😏💗🔥</div>
+<div id="secondPage" class="heartbeat">I LOVE YOU SO MUCH BABYYYY 😭💖💞…<br>can't wait to hug you, steal all your smiles 😏💗😉</div>
+<div id="finalPage" class="heartbeat">THANK YOU FOR CHOOSING ME AS UR MAN…<br>BAYEEEEEEEEEE 😁😁❤️</div>
+
+<!-- Secret Kiss Hidden Button -->
+<div id="secretKiss">
+<p>💋 You found my secret… now come closer 😏💞🔥<br>
+I’ve been waiting all day to steal your kisses… and maybe a little more 😉💗💖</p>
+</div>
+<button id="secretButton" style="display:none;"></button>
+
+<script>
+const startBtn=document.getElementById('startBtn');
+const intro=document.getElementById('intro');
+const teaserPage=document.getElementById('teaserPage');
+const teaserLines=teaserPage.querySelectorAll('div');
+const messages=document.getElementById('messages');
+const messageEls=document.querySelectorAll('.msg');
+const secretPage=document.getElementById('secretPage');
+const secondPage=document.getElementById('secondPage');
+const finalPage=document.getElementById('finalPage');
+const secretKiss=document.getElementById('secretKiss');
+const secretButton=document.getElementById('secretButton');
+
+function openFullscreen(){
+  if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}
+  else if(document.documentElement.webkitRequestFullscreen){document.documentElement.webkitRequestFullscreen();}
+}
+function spawnHeart(){for(let i=0;i<3;i++){const h=document.createElement('div');h.className='floating-heart';h.textContent='💖';h.style.left=Math.random()*90+'vw';h.style.bottom='-20px';h.style.fontSize=(16+Math.random()*25)+'px';h.style.animationDuration=(5+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10000);}}
+function spawnConfetti(){const h=document.createElement('div');h.className='confetti-heart';h.textContent='💖';h.style.left=Math.random()*100+'vw';h.style.top='-50px';h.style.fontSize=(18+Math.random()*20)+'px';h.style.animationDuration=(4+Math.random()*3)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),7000);}
+function spawnGlitter(){for(let i=0;i<5;i++){const g=document.createElement('div');g.className='glitter';g.style.left=Math.random()*finalPage.offsetWidth+'px';g.style.top=Math.random()*finalPage.offsetHeight+'px';g.style.animationDuration=(1+Math.random()*1)+'s';finalPage.appendChild(g);setTimeout(()=>g.remove(),1500);}}
+function spawnPopup(text){
+  const p=document.createElement('div'); p.className='popupPhrase'; p.textContent=text;
+  p.style.left=Math.random()*70+'vw'; p.style.top=Math.random()*70+'vh'; document.body.appendChild(p);
+  p.style.opacity=1; setTimeout(()=>{p.style.opacity=0; setTimeout(()=>p.remove(),500)},2000);
+}
+function fadeInMessage(el){el.style.display='block';setTimeout(()=>{el.style.opacity=1},50);}
+
+document.body.addEventListener('click',()=>{spawnHeart();spawnPopup("💖 Thinking of you… 😏");});
+
+startBtn.addEventListener('click', async ()=>{
+  openFullscreen();
+  intro.style.display='none';
+  
+  // Teaser Page
+  teaserPage.style.display='block';
+  for(let i=0;i<teaserLines.length;i++){
+    teaserLines[i].style.display='block';
+    setTimeout(()=>{teaserLines[i].style.opacity=1; spawnHeart();},50);
+    await new Promise(r=>setTimeout(r,5000));
+  }
+  teaserPage.style.display='none';
+  
+  // Main Flirty Lines
+  messages.style.display='block';
+  for(let i=0;i<messageEls.length;i++){
+    fadeInMessage(messageEls[i]);
+    spawnHeart();
+    spawnPopup("💖 Can't stop thinking about you 😳");
+    await new Promise(r=>setTimeout(r,6000));
+  }
+  messages.style.display='none';
+  
+  // Secret Page
+  secretPage.style.display='block';
+  let heartInterval1=setInterval(spawnHeart,800);
+  let popupInterval1=setInterval(()=>spawnPopup("😉 You're driving me crazy… 💗"),1200);
+  await new Promise(r=>setTimeout(r,5000));
+  clearInterval(heartInterval1); clearInterval(popupInterval1);
+  
+  // I LOVE YOU Page
+  secretPage.style.display='none';
+  secondPage.style.display='block';
+  let heartInterval2=setInterval(spawnHeart,500);
+  let confettiInterval=setInterval(spawnConfetti,300);
+  let glitterInterval=setInterval(spawnGlitter,300);
+  let popupInterval2=setInterval(()=>spawnPopup("💋 I love you sooo much 😏💖"),1000);
+  await new Promise(r=>setTimeout(r,5000));
+  clearInterval(heartInterval2); clearInterval(confettiInterval); clearInterval(glitterInterval); clearInterval(popupInterval2);
+  
+  // Final Page
+  secondPage.style.display='none';
+  finalPage.style.display='block';
+  let heartInterval3=setInterval(spawnHeart,400);
+  let confettiInterval2=setInterval(spawnConfetti,250);
+  let glitterInterval2=setInterval(spawnGlitter,200);
+  let popupInterval3=setInterval(()=>spawnPopup("💗 You're my everything 😏"),800);
+  // Show secret button after final page
+  secretButton.style.display='block';
+  secretButton.style.position='absolute';
+  secretButton.style.top='20%'; secretButton.style.left='50%';
+  secretButton.style.transform='translateX(-50%)';
+  secretButton.style.background='transparent'; secretButton.style.border='none'; secretButton.style.width='50px'; secretButton.style.height='50px';
+  secretButton.style.cursor='pointer';
+  await new Promise(r=>setTimeout(r,8000));
+  clearInterval(heartInterval3); clearInterval(confettiInterval2); clearInterval(glitterInterval2); clearInterval(popupInterval3);
+});
+
+secretButton.addEventListener('click',()=>{
+  finalPage.style.display='none';
+  secretKiss.style.display='block';
+  for(let i=0;i<30;i++){spawnHeart(); spawnConfetti();}
+  setTimeout(()=>{window.close();},9000); // Auto-close after 9 seconds
+});
+</script>
+
+</body>
+</html>
